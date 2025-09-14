@@ -1,0 +1,22 @@
+ollama:
+  model: "qwen2:0.5b"
+  host: "http://localhost:11434"
+  mode: "generate"
+
+terminal:
+  temperature: 0.1
+
+overlay:
+  hotkeys:
+    ocr: "ctrl+alt+o"
+    ask: "ctrl+alt+s"
+    translate: "ctrl+alt+t"
+  always_on_top: true
+  opacity: 0.2
+
+translate:
+  from: "en"
+  to: "hi"
+
+security:
+  require_confirm: true

@@ -1,0 +1,151 @@
+import os, yaml, sys, threading
+from PyQt5 import QtWidgets, QtGui, QtCore
+from PIL import Image
+import pytesseract, requests, keyboard, pyperclip
+import argostranslate.package, argostranslate.translate
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+CONF = os.path.join(os.path.dirname(BASE), "config", "config.yaml")
+with open(CONF, "r") as f:
+    cfg = yaml.safe_load(f)
+
+SERVICE = "http://127.0.0.1:8755"
+
+def ensure_argos_pair(fr, to):
+    argostranslate.package.update_package_index()
+    installed = {(p.from_code, p.to_code) for p in argostranslate.package.get_installed_packages()}
+    if (fr, to) in installed: return
+    for p in argostranslate.package.get_available_packages():
+        if p.from_code == fr and p.to_code == to:
+            path = p.download()
+            argostranslate.package.install_from_path(path)
+            break
+
+class SelectionOverlay(QtWidgets.QWidget):
+    captured = QtCore.pyqtSignal(QtGui.QPixmap, QtCore.QRect)
+    
+    def __init__(self, opacity=0.2, always_on_top=True):
+        super().__init__(None, QtCore.Qt.FramelessWindowHint | QtCore.Qt.Tool)
+        if always_on_top:
+            self.setWindowFlags(self.windowFlags() | QtCore.Qt.WindowStaysOnTopHint)
+        self.setWindowState(self.windowState() | QtCore.Qt.WindowFullScreen)
+        self.setAttribute(QtCore.Qt.WA_TranslucentBackground)
+        self.opacity = opacity
+        self.origin = None
+        self.rubber = QtWidgets.QRubberBand(QtWidgets.QRubberBand.Rectangle, self)
+        self.setCursor(QtGui.QCursor(QtCore.Qt.CrossCursor))
+
+    def paintEvent(self, e):
+        painter = QtGui.QPainter(self)
+        painter.setOpacity(self.opacity)
+        painter.fillRect(self.rect(), QtGui.QColor(0, 0, 0))
+        painter.end()
+
+    def mousePressEvent(self, e):
+        self.origin = e.pos()
+        self.rubber.setGeometry(QtCore.QRect(self.origin, QtCore.QSize()))
+        self.rubber.show()
+
+    def mouseMoveEvent(self, e):
+        if self.origin:
+            rect = QtCore.QRect(self.origin, e.pos()).normalized()
+            self.rubber.setGeometry(rect)
+
+    def mouseReleaseEvent(self, e):
+        self.rubber.hide()
+        rect = QtCore.QRect(self.origin, e.pos()).normalized()
+        screen = QtWidgets.QApplication.primaryScreen()
+        pix = screen.grabWindow(0)
+        self.captured.emit(pix, rect)
+        self.close()
+
+class TrayApp(QtWidgets.QSystemTrayIcon):
+    def __init__(self, icon, parent=None):
+        super().__init__(icon, parent)
+        self.menu = QtWidgets.QMenu()
+        self.ocr_action = self.menu.addAction("OCR Selection")
+        self.ask_action = self.menu.addAction("Circle-to-Ask (OCR + LLM)")
+        self.tr_action = self.menu.addAction("Translate Selection")
+        self.menu.addSeparator()
+        self.quit_action = self.menu.addAction("Quit")
+        self.setContextMenu(self.menu)
+
+        self.ocr_action.triggered.connect(self.ocr_flow)
+        self.ask_action.triggered.connect(self.ask_flow)
+        self.tr_action.triggered.connect(self.translate_clip)
+        self.quit_action.triggered.connect(QtWidgets.QApplication.quit)
+
+        # Global hotkeys
+        hk = cfg["overlay"]["hotkeys"]
+        threading.Thread(target=lambda: keyboard.add_hotkey(hk["ocr"], self.ocr_flow), daemon=True).start()
+        threading.Thread(target=lambda: keyboard.add_hotkey(hk["ask"], self.ask_flow), daemon=True).start()
+        threading.Thread(target=lambda: keyboard.add_hotkey(hk["translate"], self.translate_clip), daemon=True).start()
+
+    def pixmap_to_image(self, pix, rect):
+        if rect.isNull(): return pix.toImage()
+        return pix.copy(rect).toImage()
+
+    def qimage_to_pil(self, qimg):
+        buf = qimg.bits().asstring(qimg.byteCount())
+        img = Image.frombuffer("RGBA", (qimg.width(), qimg.height()), buf, "raw", "BGRA", 0, 1)
+        return img.convert("RGB")
+
+    def do_ocr(self, pil_img):
+        return pytesseract.image_to_string(pil_img).strip()
+
+    def ocr_flow(self):
+        def done(pix, rect):
+            img = self.qimage_to_pil(self.pixmap_to_image(pix, rect))
+            text = self.do_ocr(img)
+            if text:
+                pyperclip.copy(text)
+                QtWidgets.QMessageBox.information(None, "OCR", "Text copied to clipboard.")
+            else:
+                QtWidgets.QMessageBox.information(None, "OCR", "No text recognized.")
+        w = SelectionOverlay(cfg["overlay"].get("opacity", 0.2), cfg["overlay"].get("always_on_top", True))
+        w.captured.connect(done)
+        w.show()
+
+    def ask_flow(self):
+        def done(pix, rect):
+            img = self.qimage_to_pil(self.pixmap_to_image(pix, rect))
+            text = self.do_ocr(img)
+            q, ok = QtWidgets.QInputDialog.getText(None, "Ask", "Question about the captured text:")
+            if not ok: return
+            try:
+                r = requests.post("http://127.0.0.1:8755/ask", json={"question": q, "context": text}, timeout=120)
+                ans = r.json().get("answer", "")
+            except Exception as e:
+                ans = f"[error] {e}"
+            dlg = QtWidgets.QMessageBox(None)
+            dlg.setWindowTitle("Answer")
+            dlg.setText(ans)
+            dlg.exec_()
+        w = SelectionOverlay(cfg["overlay"].get("opacity", 0.2), cfg["overlay"].get("always_on_top", True))
+        w.captured.connect(done)
+        w.show()
+
+    def translate_clip(self):
+        fr = cfg["translate"]["from"]
+        to = cfg["translate"]["to"]
+        try:
+            ensure_argos_pair(fr, to)
+            text = pyperclip.paste()
+            if not text:
+                QtWidgets.QMessageBox.information(None, "Translate", "Clipboard empty.")
+                return
+            translated = argostranslate.translate.translate(text, fr, to)
+            pyperclip.copy(translated)
+            QtWidgets.QMessageBox.information(None, "Translate", "Translated text copied to clipboard.")
+        except Exception as e:
+            QtWidgets.QMessageBox.information(None, "Translate", f"Error: {e}")
+
+def main():
+    app = QtWidgets.QApplication(sys.argv)
+    tray = TrayApp(QtGui.QIcon.fromTheme("utilities-terminal"))
+    tray.setToolTip("AI Skin Tools")
+    tray.show()
+    sys.exit(app.exec_())
+
+if __name__ == "__main__":
+    main()

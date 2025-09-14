@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=LLM Terminal (AI Skin)
+Exec=/bin/bash -lc "$HOME/aios-skin/bin/run_terminal.sh"
+Type=Application
+Categories=Utility;System;
+Terminal=false

@@ -1,0 +1,310 @@
+== AI OS Skin installer (Python 3.10 venv) ==
+Python: Python 3.10.13
+Log: /home/shawn/aios-skin/logs/install_20250825_215814.log
+
+>> sudo apt-get update
+Hit:1 https://packages.microsoft.com/repos/code stable InRelease
+Hit:2 http://http.kali.org/kali kali-rolling InRelease
+Reading package lists...
+W: https://packages.microsoft.com/repos/code/dists/stable/InRelease: Policy will reject signature within a year, see --audit for details
+<< OK: sudo apt-get update
+
+>> sudo apt-get install -y tesseract-ocr xclip wmctrl xdotool
+Reading package lists...
+Building dependency tree...
+Reading state information...
+tesseract-ocr is already the newest version (5.5.0-1+b1).
+xclip is already the newest version (0.13-4).
+wmctrl is already the newest version (1.07+git20240228.1105759-1).
+xdotool is already the newest version (1:3.20160805.1-5.1).
+The following packages were automatically installed and are no longer required:
+  python3-packaging-whl python3-pyinstaller-hooks-contrib python3-wheel-whl
+Use 'sudo apt autoremove' to remove them.
+0 upgraded, 0 newly installed, 0 to remove and 698 not upgraded.
+<< OK: sudo apt-get install -y tesseract-ocr xclip wmctrl xdotool
+
+>> /home/shawn/aios310/bin/pip install --upgrade pip setuptools wheel
+Requirement already satisfied: pip in /home/shawn/aios310/lib/python3.10/site-packages (25.2)
+Requirement already satisfied: setuptools in /home/shawn/aios310/lib/python3.10/site-packages (80.9.0)
+Requirement already satisfied: wheel in /home/shawn/aios310/lib/python3.10/site-packages (0.45.1)
+<< OK: /home/shawn/aios310/bin/pip install --upgrade pip setuptools wheel
+
+>> /home/shawn/aios310/bin/pip install --no-cache-dir pyqt5 pillow mss pytesseract
+Collecting pyqt5
+  Downloading PyQt5-5.15.11-cp38-abi3-manylinux_2_17_x86_64.whl.metadata (2.1 kB)
+Collecting pillow
+  Downloading pillow-11.3.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.0 kB)
+Collecting mss
+  Downloading mss-10.1.0-py3-none-any.whl.metadata (6.7 kB)
+Collecting pytesseract
+  Downloading pytesseract-0.3.13-py3-none-any.whl.metadata (11 kB)
+Collecting PyQt5-sip<13,>=12.15 (from pyqt5)
+  Downloading PyQt5_sip-12.17.0-cp310-cp310-manylinux_2_5_x86_64.manylinux1_x86_64.whl.metadata (472 bytes)
+Collecting PyQt5-Qt5<5.16.0,>=5.15.2 (from pyqt5)
+  Downloading PyQt5_Qt5-5.15.17-py3-none-manylinux2014_x86_64.whl.metadata (536 bytes)
+Collecting packaging>=21.3 (from pytesseract)
+  Downloading packaging-25.0-py3-none-any.whl.metadata (3.3 kB)
+Downloading PyQt5-5.15.11-cp38-abi3-manylinux_2_17_x86_64.whl (8.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.2/8.2 MB 6.7 MB/s  0:00:01
+Downloading PyQt5_Qt5-5.15.17-py3-none-manylinux2014_x86_64.whl (61.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 61.1/61.1 MB 6.5 MB/s  0:00:09
+Downloading PyQt5_sip-12.17.0-cp310-cp310-manylinux_2_5_x86_64.manylinux1_x86_64.whl (270 kB)
+Downloading pillow-11.3.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 6.6 MB/s  0:00:00
+Downloading mss-10.1.0-py3-none-any.whl (24 kB)
+Downloading pytesseract-0.3.13-py3-none-any.whl (14 kB)
+Downloading packaging-25.0-py3-none-any.whl (66 kB)
+Installing collected packages: PyQt5-Qt5, PyQt5-sip, pillow, packaging, mss, pytesseract, pyqt5
+
+Successfully installed PyQt5-Qt5-5.15.17 PyQt5-sip-12.17.0 mss-10.1.0 packaging-25.0 pillow-11.3.0 pyqt5-5.15.11 pytesseract-0.3.13
+<< OK: /home/shawn/aios310/bin/pip install --no-cache-dir pyqt5 pillow mss pytesseract
+
+>> /home/shawn/aios310/bin/pip install --no-cache-dir argostranslate requests flask
+Collecting argostranslate
+  Downloading argostranslate-1.9.6-py3-none-any.whl.metadata (10 kB)
+Collecting requests
+  Downloading requests-2.32.5-py3-none-any.whl.metadata (4.9 kB)
+Collecting flask
+  Downloading flask-3.1.2-py3-none-any.whl.metadata (3.2 kB)
+Collecting ctranslate2<5,>=4.0 (from argostranslate)
+  Downloading ctranslate2-4.6.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (10 kB)
+Requirement already satisfied: packaging in /home/shawn/aios310/lib/python3.10/site-packages (from argostranslate) (25.0)
+Collecting sacremoses==0.0.53 (from argostranslate)
+  Downloading sacremoses-0.0.53.tar.gz (880 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 880.6/880.6 kB 10.0 MB/s  0:00:00
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Collecting sentencepiece==0.2.0 (from argostranslate)
+  Downloading sentencepiece-0.2.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.7 kB)
+Collecting stanza==1.1.1 (from argostranslate)
+  Downloading stanza-1.1.1-py3-none-any.whl.metadata (10 kB)
+Collecting regex (from sacremoses==0.0.53->argostranslate)
+  Downloading regex-2025.7.34-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+Collecting six (from sacremoses==0.0.53->argostranslate)
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting click (from sacremoses==0.0.53->argostranslate)
+  Downloading click-8.2.1-py3-none-any.whl.metadata (2.5 kB)
+Collecting joblib (from sacremoses==0.0.53->argostranslate)
+  Downloading joblib-1.5.1-py3-none-any.whl.metadata (5.6 kB)
+Collecting tqdm (from sacremoses==0.0.53->argostranslate)
+  Downloading tqdm-4.67.1-py3-none-any.whl.metadata (57 kB)
+Collecting numpy (from stanza==1.1.1->argostranslate)
+  Downloading numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (62 kB)
+Collecting protobuf (from stanza==1.1.1->argostranslate)
+  Downloading protobuf-6.32.0-cp39-abi3-manylinux2014_x86_64.whl.metadata (593 bytes)
+Collecting torch>=1.3.0 (from stanza==1.1.1->argostranslate)
+  Downloading torch-2.8.0-cp310-cp310-manylinux_2_28_x86_64.whl.metadata (30 kB)
+Requirement already satisfied: setuptools in /home/shawn/aios310/lib/python3.10/site-packages (from ctranslate2<5,>=4.0->argostranslate) (80.9.0)
+Collecting pyyaml<7,>=5.3 (from ctranslate2<5,>=4.0->argostranslate)
+  Downloading PyYAML-6.0.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.1 kB)
+Collecting charset_normalizer<4,>=2 (from requests)
+  Downloading charset_normalizer-3.4.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (36 kB)
+Collecting idna<4,>=2.5 (from requests)
+  Downloading idna-3.10-py3-none-any.whl.metadata (10 kB)
+Collecting urllib3<3,>=1.21.1 (from requests)
+  Downloading urllib3-2.5.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting certifi>=2017.4.17 (from requests)
+  Downloading certifi-2025.8.3-py3-none-any.whl.metadata (2.4 kB)
+Collecting blinker>=1.9.0 (from flask)
+  Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+Collecting itsdangerous>=2.2.0 (from flask)
+  Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+Collecting jinja2>=3.1.2 (from flask)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting markupsafe>=2.1.1 (from flask)
+  Downloading MarkupSafe-3.0.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.0 kB)
+Collecting werkzeug>=3.1.0 (from flask)
+  Downloading werkzeug-3.1.3-py3-none-any.whl.metadata (3.7 kB)
+Collecting filelock (from torch>=1.3.0->stanza==1.1.1->argostranslate)
+  Downloading filelock-3.19.1-py3-none-any.whl.metadata (2.1 kB)
+Collecting typing-extensions>=4.10.0 (from torch>=1.3.0->stanza==1.1.1->argostranslate)
+  Downloading typing_extensions-4.15.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting sympy>=1.13.3 (from torch>=1.3.0->stanza==1.1.1->argostranslate)
+  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx (from torch>=1.3.0->stanza==1.1.1->argostranslate)
+  Downloading networkx-3.4.2-py3-none-any.whl.metadata (6.3 kB)
+Collecting fsspec (from torch>=1.3.0->stanza==1.1.1->argostranslate)
+  Downloading fsspec-2025.7.0-py3-none-any.whl.metadata (12 kB)
+Collecting nvidia-cuda-nvrtc-cu12==12.8.93 (from torch>=1.3.0->stanza==1.1.1->argostranslate)
+  Downloading nvidia_cuda_nvrtc_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cuda-runtime-cu12==12.8.90 (from torch>=1.3.0->stanza==1.1.1->argostranslate)
+  Downloading nvidia_cuda_runtime_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cuda-cupti-cu12==12.8.90 (from torch>=1.3.0->stanza==1.1.1->argostranslate)
+  Downloading nvidia_cuda_cupti_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cudnn-cu12==9.10.2.21 (from torch>=1.3.0->stanza==1.1.1->argostranslate)
+  Downloading nvidia_cudnn_cu12-9.10.2.21-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cublas-cu12==12.8.4.1 (from torch>=1.3.0->stanza==1.1.1->argostranslate)
+  Downloading nvidia_cublas_cu12-12.8.4.1-py3-none-manylinux_2_27_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cufft-cu12==11.3.3.83 (from torch>=1.3.0->stanza==1.1.1->argostranslate)
+  Downloading nvidia_cufft_cu12-11.3.3.83-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-curand-cu12==10.3.9.90 (from torch>=1.3.0->stanza==1.1.1->argostranslate)
+  Downloading nvidia_curand_cu12-10.3.9.90-py3-none-manylinux_2_27_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cusolver-cu12==11.7.3.90 (from torch>=1.3.0->stanza==1.1.1->argostranslate)
+  Downloading nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cusparse-cu12==12.5.8.93 (from torch>=1.3.0->stanza==1.1.1->argostranslate)
+  Downloading nvidia_cusparse_cu12-12.5.8.93-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cusparselt-cu12==0.7.1 (from torch>=1.3.0->stanza==1.1.1->argostranslate)
+  Downloading nvidia_cusparselt_cu12-0.7.1-py3-none-manylinux2014_x86_64.whl.metadata (7.0 kB)
+Collecting nvidia-nccl-cu12==2.27.3 (from torch>=1.3.0->stanza==1.1.1->argostranslate)
+  Downloading nvidia_nccl_cu12-2.27.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.0 kB)
+Collecting nvidia-nvtx-cu12==12.8.90 (from torch>=1.3.0->stanza==1.1.1->argostranslate)
+  Downloading nvidia_nvtx_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-nvjitlink-cu12==12.8.93 (from torch>=1.3.0->stanza==1.1.1->argostranslate)
+  Downloading nvidia_nvjitlink_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cufile-cu12==1.13.1.3 (from torch>=1.3.0->stanza==1.1.1->argostranslate)
+  Downloading nvidia_cufile_cu12-1.13.1.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+Collecting triton==3.4.0 (from torch>=1.3.0->stanza==1.1.1->argostranslate)
+  Downloading triton-3.4.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (1.7 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch>=1.3.0->stanza==1.1.1->argostranslate)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Downloading argostranslate-1.9.6-py3-none-any.whl (34 kB)
+Downloading sentencepiece-0.2.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 5.4 MB/s  0:00:00
+Downloading stanza-1.1.1-py3-none-any.whl (227 kB)
+Downloading ctranslate2-4.6.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (38.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 38.4/38.4 MB 6.6 MB/s  0:00:05
+Downloading PyYAML-6.0.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (751 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 751.2/751.2 kB 6.0 MB/s  0:00:00
+Downloading requests-2.32.5-py3-none-any.whl (64 kB)
+Downloading charset_normalizer-3.4.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (152 kB)
+Downloading idna-3.10-py3-none-any.whl (70 kB)
+Downloading urllib3-2.5.0-py3-none-any.whl (129 kB)
+Downloading flask-3.1.2-py3-none-any.whl (103 kB)
+Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+Downloading certifi-2025.8.3-py3-none-any.whl (161 kB)
+Downloading click-8.2.1-py3-none-any.whl (102 kB)
+Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading MarkupSafe-3.0.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (20 kB)
+Downloading torch-2.8.0-cp310-cp310-manylinux_2_28_x86_64.whl (888.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 888.0/888.0 MB 6.5 MB/s  0:02:20
+Downloading nvidia_cublas_cu12-12.8.4.1-py3-none-manylinux_2_27_x86_64.whl (594.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 594.3/594.3 MB 6.2 MB/s  0:01:34
+Downloading nvidia_cuda_cupti_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (10.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.2/10.2 MB 4.7 MB/s  0:00:02
+Downloading nvidia_cuda_nvrtc_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (88.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 88.0/88.0 MB 5.8 MB/s  0:00:15
+Downloading nvidia_cuda_runtime_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (954 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 954.8/954.8 kB 3.2 MB/s  0:00:00
+Downloading nvidia_cudnn_cu12-9.10.2.21-py3-none-manylinux_2_27_x86_64.whl (706.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 706.8/706.8 MB 5.4 MB/s  0:02:06
+Downloading nvidia_cufft_cu12-11.3.3.83-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (193.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 193.1/193.1 MB 5.7 MB/s  0:00:34
+Downloading nvidia_cufile_cu12-1.13.1.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 7.7 MB/s  0:00:00
+Downloading nvidia_curand_cu12-10.3.9.90-py3-none-manylinux_2_27_x86_64.whl (63.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 63.6/63.6 MB 5.9 MB/s  0:00:10
+Downloading nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_x86_64.whl (267.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 267.5/267.5 MB 5.5 MB/s  0:00:47
+Downloading nvidia_cusparse_cu12-12.5.8.93-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (288.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 288.2/288.2 MB 5.5 MB/s  0:00:53
+Downloading nvidia_cusparselt_cu12-0.7.1-py3-none-manylinux2014_x86_64.whl (287.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 287.2/287.2 MB 5.5 MB/s  0:00:50
+Downloading nvidia_nccl_cu12-2.27.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (322.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 322.4/322.4 MB 6.4 MB/s  0:00:50
+Downloading nvidia_nvjitlink_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (39.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 39.3/39.3 MB 5.3 MB/s  0:00:07
+Downloading nvidia_nvtx_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (89 kB)
+Downloading triton-3.4.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (155.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 155.4/155.4 MB 5.3 MB/s  0:00:29
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 6.5 MB/s  0:00:00
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 5.7 MB/s  0:00:00
+Downloading typing_extensions-4.15.0-py3-none-any.whl (44 kB)
+Downloading werkzeug-3.1.3-py3-none-any.whl (224 kB)
+Downloading filelock-3.19.1-py3-none-any.whl (15 kB)
+Downloading fsspec-2025.7.0-py3-none-any.whl (199 kB)
+Downloading joblib-1.5.1-py3-none-any.whl (307 kB)
+Downloading networkx-3.4.2-py3-none-any.whl (1.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 3.8 MB/s  0:00:00
+Downloading numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.8/16.8 MB 5.4 MB/s  0:00:03
+Downloading protobuf-6.32.0-cp39-abi3-manylinux2014_x86_64.whl (322 kB)
+Downloading regex-2025.7.34-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (789 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 789.8/789.8 kB 6.0 MB/s  0:00:00
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading tqdm-4.67.1-py3-none-any.whl (78 kB)
+Building wheels for collected packages: sacremoses
+  DEPRECATION: Building 'sacremoses' using the legacy setup.py bdist_wheel mechanism, which will be removed in a future version. pip 25.3 will enforce this behaviour change. A possible replacement is to use the standardized build interface by setting the `--use-pep517` option, (possibly combined with `--no-build-isolation`), or adding a `pyproject.toml` file to the source tree of 'sacremoses'. Discussion can be found at https://github.com/pypa/pip/issues/6334
+  Building wheel for sacremoses (setup.py): started
+  Building wheel for sacremoses (setup.py): finished with status 'done'
+  Created wheel for sacremoses: filename=sacremoses-0.0.53-py3-none-any.whl size=895307 sha256=efae98cad8c184e5d192501dc58ebd5d889ec09967a856f164ae7e00218e2bf3
+  Stored in directory: /home/shawn/tmp/pip-ephem-wheel-cache-etgj1zmm/wheels/00/24/97/a2ea5324f36bc626e1ea0267f33db6aa80d157ee977e9e42fb
+Successfully built sacremoses
+Installing collected packages: sentencepiece, nvidia-cusparselt-cu12, mpmath, urllib3, typing-extensions, triton, tqdm, sympy, six, regex, pyyaml, protobuf, nvidia-nvtx-cu12, nvidia-nvjitlink-cu12, nvidia-nccl-cu12, nvidia-curand-cu12, nvidia-cufile-cu12, nvidia-cuda-runtime-cu12, nvidia-cuda-nvrtc-cu12, nvidia-cuda-cupti-cu12, nvidia-cublas-cu12, numpy, networkx, markupsafe, joblib, itsdangerous, idna, fsspec, filelock, click, charset_normalizer, certifi, blinker, werkzeug, sacremoses, requests, nvidia-cusparse-cu12, nvidia-cufft-cu12, nvidia-cudnn-cu12, jinja2, ctranslate2, nvidia-cusolver-cu12, flask, torch, stanza, argostranslate
+
+Successfully installed argostranslate-1.9.6 blinker-1.9.0 certifi-2025.8.3 charset_normalizer-3.4.3 click-8.2.1 ctranslate2-4.6.0 filelock-3.19.1 flask-3.1.2 fsspec-2025.7.0 idna-3.10 itsdangerous-2.2.0 jinja2-3.1.6 joblib-1.5.1 markupsafe-3.0.2 mpmath-1.3.0 networkx-3.4.2 numpy-2.2.6 nvidia-cublas-cu12-12.8.4.1 nvidia-cuda-cupti-cu12-12.8.90 nvidia-cuda-nvrtc-cu12-12.8.93 nvidia-cuda-runtime-cu12-12.8.90 nvidia-cudnn-cu12-9.10.2.21 nvidia-cufft-cu12-11.3.3.83 nvidia-cufile-cu12-1.13.1.3 nvidia-curand-cu12-10.3.9.90 nvidia-cusolver-cu12-11.7.3.90 nvidia-cusparse-cu12-12.5.8.93 nvidia-cusparselt-cu12-0.7.1 nvidia-nccl-cu12-2.27.3 nvidia-nvjitlink-cu12-12.8.93 nvidia-nvtx-cu12-12.8.90 protobuf-6.32.0 pyyaml-6.0.2 regex-2025.7.34 requests-2.32.5 sacremoses-0.0.53 sentencepiece-0.2.0 six-1.17.0 stanza-1.1.1 sympy-1.14.0 torch-2.8.0 tqdm-4.67.1 triton-3.4.0 typing-extensions-4.15.0 urllib3-2.5.0 werkzeug-3.1.3
+<< OK: /home/shawn/aios310/bin/pip install --no-cache-dir argostranslate requests flask
+
+>> /home/shawn/aios310/bin/pip install --no-cache-dir ptyprocess psutil pyperclip keyboard pyyaml
+Collecting ptyprocess
+  Downloading ptyprocess-0.7.0-py2.py3-none-any.whl.metadata (1.3 kB)
+Collecting psutil
+  Downloading psutil-7.0.0-cp36-abi3-manylinux_2_12_x86_64.manylinux2010_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (22 kB)
+Collecting pyperclip
+  Downloading pyperclip-1.9.0.tar.gz (20 kB)
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Collecting keyboard
+  Downloading keyboard-0.13.5-py3-none-any.whl.metadata (4.0 kB)
+Requirement already satisfied: pyyaml in /home/shawn/aios310/lib/python3.10/site-packages (6.0.2)
+Downloading ptyprocess-0.7.0-py2.py3-none-any.whl (13 kB)
+Downloading psutil-7.0.0-cp36-abi3-manylinux_2_12_x86_64.manylinux2010_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (277 kB)
+Downloading keyboard-0.13.5-py3-none-any.whl (58 kB)
+Building wheels for collected packages: pyperclip
+  DEPRECATION: Building 'pyperclip' using the legacy setup.py bdist_wheel mechanism, which will be removed in a future version. pip 25.3 will enforce this behaviour change. A possible replacement is to use the standardized build interface by setting the `--use-pep517` option, (possibly combined with `--no-build-isolation`), or adding a `pyproject.toml` file to the source tree of 'pyperclip'. Discussion can be found at https://github.com/pypa/pip/issues/6334
+  Building wheel for pyperclip (setup.py): started
+  Building wheel for pyperclip (setup.py): finished with status 'done'
+  Created wheel for pyperclip: filename=pyperclip-1.9.0-py3-none-any.whl size=11103 sha256=ddac2e9b917b415e7518e0f2d3d8ec58a80cf8bdc44ea04f6dda054b722c4c2c
+  Stored in directory: /home/shawn/tmp/pip-ephem-wheel-cache-ug5nxa4w/wheels/cc/ae/36/ee17d1de094fcb61e24106cb329b5103861e819f94bef5e10a
+Successfully built pyperclip
+Installing collected packages: pyperclip, ptyprocess, keyboard, psutil
+
+Successfully installed keyboard-0.13.5 psutil-7.0.0 ptyprocess-0.7.0 pyperclip-1.9.0
+<< OK: /home/shawn/aios310/bin/pip install --no-cache-dir ptyprocess psutil pyperclip keyboard pyyaml
+
+=== Installation Complete ===
+Project installed to: /home/shawn/aios-skin
+Python 3.10 venv at: ~/aios310
+
+Next steps:
+1) Setup systemd user service:
+   mkdir -p ~/.config/systemd/user
+   cp /home/shawn/aios-skin/systemd/aios-assistant.service ~/.config/systemd/user/
+   systemctl --user daemon-reload
+   systemctl --user enable --now aios-assistant.service
+
+2) Launch applications:
+   - From app menu: 'LLM Terminal (AI Skin)' and 'AI Overlay Tools'
+   - Or run directly: /home/shawn/aios-skin/bin/run_terminal.sh
+   - For overlays: /home/shawn/aios-skin/bin/run_overlay.sh (needs sudo for hotkeys)
+
+Installation successful! Check log: /home/shawn/aios-skin/logs/install_20250825_215814.log
+Press Enter to close...
+]0;(aios310)shawn@kali: ~/Python-3.10.13
+[?1h=[?1l>Created symlink '/home/shawn/.config/systemd/user/aios-assistant.service' → '/home/shawn/aios-skin/systemd/aios-assistant.service'.
+Created symlink '/home/shawn/.config/systemd/user/default.target.wants/aios-assistant.service' → '/home/shawn/aios-skin/systemd/aios-assistant.service'.
+Aug 25 22:13:35 kali systemd[1950]: Started aios-assistant.service - AI Skin Assistant Microservice (Ollama local).
+]0;(aios310)shawn@kali: ~/Python-3.10.13
+[?1h=[?1l>  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   298  100   265  100    33   1764    219 --:--:-- --:--:-- --:--:--  2000
+<!doctype html>
+<html lang=en>
+<title>500 Internal Server Error</title>
+<h1>Internal Server Error</h1>
+<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>
+]0;(aios310)shawn@kali: ~/Python-3.10.13
+[?1h=[?1l>]0;(aios310)shawn@kali: ~/Python-3.10.13
+[?1h=[?1l>/home/shawn/aios-skin/bin/run_overlay.sh: line 4: /root/aios-skin/logs/overlay.log: No such file or directory
+]0;(aios310)shawn@kali: ~/Python-3.10.13
+[?1h=[?1l>]0;(aios310)shawn@kali: ~/Python-3.10.13
+[?1h=[?1l>]0;(aios310)shawn@kali: ~/Python-3.10.13
+[?1h=[?1l>QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+Traceback (most recent call last):
+  File "/home/shawn/aios-skin/src/float_tools.py", line 96, in ocr_flow
+    def ocr_flow(self):
+KeyboardInterrupt
+]0;(aios310)shawn@kali: ~/Python-3.10.13
+[?1h=

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=AI Overlay Tools (OCR & Ask & Translate)
+Exec=/bin/bash -lc "$HOME/aios-skin/bin/run_overlay.sh"
+Type=Application
+Categories=Utility;System;
+Terminal=false

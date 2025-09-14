@@ -1,0 +1,10 @@
+2025-08-26 00:19:39,885 - INFO - Starting AI Overlay application...
+2025-08-26 00:19:39,936 - INFO - AI Overlay application initialized
+2025-08-26 00:19:39,939 - INFO - AI Overlay application started successfully
+2025-08-26 00:19:48,913 - INFO - Starting OCR selection
+2025-08-26 00:19:48,952 - INFO - Screen selector initialized
+2025-08-26 00:19:51,201 - INFO - Captured area: 169x52 pixels
+2025-08-26 00:19:51,203 - INFO - Processing OCR...
+/home/shawn/aios-skin/src/ai_overlay_complete.py:70: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)
+  image = Image.fromarray(img_array, mode='L')
+2025-08-26 00:19:57,664 - INFO - OCR successful: 61 characters extracted

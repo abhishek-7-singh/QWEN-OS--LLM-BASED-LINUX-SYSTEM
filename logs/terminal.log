@@ -1,0 +1,40 @@
+qt.xkb.compose: failed to create compose table
+qt.xkb.compose: failed to create compose table
+Traceback (most recent call last):
+  File "/home/shawn/aios-skin/src/llm_terminal.py", line 86, in <module>
+    sys.exit(app.exec_())
+KeyboardInterrupt
+qt.xkb.compose: failed to create compose table
+qt.xkb.compose: failed to create compose table
+qt.xkb.compose: failed to create compose table
+/home/shawn/aios-skin/src/llm_terminal.py:12: DeprecationWarning: sipPyTypeDict() is deprecated, the extension module should use sipPyTypeDictRef() instead
+  class Terminal(QtWidgets.QWidget):
+/home/shawn/aios-skin/src/llm_terminal.py:12: DeprecationWarning: sipPyTypeDict() is deprecated, the extension module should use sipPyTypeDictRef() instead
+  class Terminal(QtWidgets.QWidget):
+qt.qpa.clipboard: QXcbClipboard: Unable to receive an event from the clipboard manager in a reasonable time
+/home/shawn/aios-skin/src/llm_terminal.py:12: DeprecationWarning: sipPyTypeDict() is deprecated, the extension module should use sipPyTypeDictRef() instead
+  class Terminal(QtWidgets.QWidget):
+/home/shawn/aios-skin/src/llm_terminal.py:97: DeprecationWarning: sipPyTypeDict() is deprecated, the extension module should use sipPyTypeDictRef() instead
+  class Terminal(QtWidgets.QWidget):
+/home/shawn/aios-skin/src/llm_terminal.py:97: DeprecationWarning: sipPyTypeDict() is deprecated, the extension module should use sipPyTypeDictRef() instead
+  class Terminal(QtWidgets.QWidget):
+/home/shawn/aios-skin/src/llm_terminal.py:97: DeprecationWarning: sipPyTypeDict() is deprecated, the extension module should use sipPyTypeDictRef() instead
+  class Terminal(QtWidgets.QWidget):
+/home/shawn/aios-skin/src/llm_terminal.py:3635: DeprecationWarning: sipPyTypeDict() is deprecated, the extension module should use sipPyTypeDictRef() instead
+  class SystemOperationsWindow(QtWidgets.QMainWindow):
+/home/shawn/aios-skin/src/llm_terminal.py:4078: DeprecationWarning: sipPyTypeDict() is deprecated, the extension module should use sipPyTypeDictRef() instead
+  class DebugWindow(QtWidgets.QMainWindow):
+/home/shawn/aios-skin/src/llm_terminal.py:4906: DeprecationWarning: sipPyTypeDict() is deprecated, the extension module should use sipPyTypeDictRef() instead
+  class Terminal(QtWidgets.QWidget):
+/home/shawn/aios-skin/src/llm_terminal.py:1749: DeprecationWarning: sipPyTypeDict() is deprecated, the extension module should use sipPyTypeDictRef() instead
+  class SystemOperationsWindow(QtWidgets.QMainWindow):
+/home/shawn/aios-skin/src/llm_terminal.py:2165: DeprecationWarning: sipPyTypeDict() is deprecated, the extension module should use sipPyTypeDictRef() instead
+  class DebugWindow(QtWidgets.QMainWindow):
+/home/shawn/aios-skin/src/llm_terminal.py:2986: DeprecationWarning: sipPyTypeDict() is deprecated, the extension module should use sipPyTypeDictRef() instead
+  class Terminal(QtWidgets.QWidget):
+/home/shawn/aios-skin/src/llm_terminal.py:1749: DeprecationWarning: sipPyTypeDict() is deprecated, the extension module should use sipPyTypeDictRef() instead
+  class SystemOperationsWindow(QtWidgets.QMainWindow):
+/home/shawn/aios-skin/src/llm_terminal.py:2165: DeprecationWarning: sipPyTypeDict() is deprecated, the extension module should use sipPyTypeDictRef() instead
+  class DebugWindow(QtWidgets.QMainWindow):
+/home/shawn/aios-skin/src/llm_terminal.py:2986: DeprecationWarning: sipPyTypeDict() is deprecated, the extension module should use sipPyTypeDictRef() instead
+  class Terminal(QtWidgets.QWidget):
