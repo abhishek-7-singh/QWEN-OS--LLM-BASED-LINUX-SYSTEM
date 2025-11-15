@@ -1,0 +1,103 @@
+# AIOS-Skin Requirements
+# Python 3.7+
+
+# ========================================
+# Core GUI Framework
+# ========================================
+PyQt5>=5.15.0
+PyQt5-sip>=12.8.0
+
+# ========================================
+# Image Processing & OCR
+# ========================================
+Pillow>=9.0.0
+pytesseract>=0.3.8
+opencv-python>=4.5.0
+keras-ocr>=0.9.0
+numpy>=1.21.0
+scipy>=1.7.0
+
+# ========================================
+# AI & Machine Learning
+# ========================================
+tensorflow>=2.8.0
+keras>=2.8.0
+torch>=1.10.0  # Optional, for advanced features
+
+# ========================================
+# Web Framework & HTTP
+# ========================================
+Flask>=2.0.0
+requests>=2.27.0
+urllib3>=1.26.0
+
+# ========================================
+# Translation
+# ========================================
+argostranslate>=1.8.0
+argos-translate-files>=1.1.0
+
+# ========================================
+# System Integration
+# ========================================
+pyperclip>=1.8.2  # Clipboard operations
+psutil>=5.9.0     # System information
+
+# ========================================
+# Configuration & Data
+# ========================================
+PyYAML>=6.0
+python-dotenv>=0.19.0
+
+# ========================================
+# Logging & Debugging
+# ========================================
+colorlog>=6.6.0
+loguru>=0.6.0  # Optional, advanced logging
+
+# ========================================
+# Development Dependencies (Optional)
+# ========================================
+# pytest>=7.0.0
+# pytest-qt>=4.0.0
+# pytest-cov>=3.0.0
+# black>=22.0.0
+# isort>=5.10.0
+# flake8>=4.0.0
+# mypy>=0.950
+# pre-commit>=2.17.0
+
+# ========================================
+# Platform-Specific (Linux)
+# ========================================
+# These should be installed via system package manager:
+# - tesseract-ocr (apt/yum)
+# - python3-pyqt5 (optional, system package)
+# - libqt5widgets5 (required for PyQt5)
+
+# ========================================
+# External Tools Required
+# ========================================
+# Ollama: https://ollama.ai/download
+# Model: ollama pull qwen2:0.5b
+
+# ========================================
+# Notes
+# ========================================
+# 1. Some packages have system dependencies:
+#    - PyQt5: Requires Qt5 development libraries
+#    - opencv-python: Requires system libraries (libGL, etc.)
+#    - keras-ocr: Requires TensorFlow
+#
+# 2. GPU Support (Optional):
+#    For faster AI inference, install CUDA-enabled versions:
+#    - tensorflow-gpu instead of tensorflow
+#    - torch with CUDA support
+#
+# 3. Installation command:
+#    pip install -r requirements.txt
+#
+# 4. Virtual environment recommended:
+#    python3 -m venv .venv
+#    source .venv/bin/activate
+#    pip install -r requirements.txt
